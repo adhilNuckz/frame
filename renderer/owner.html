@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Screen Share - Owner</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      margin: 0;
+      padding: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      padding: 40px;
+      max-width: 600px;
+      width: 100%;
+    }
+    h1 {
+      margin: 0 0 30px 0;
+      color: #333;
+      font-size: 28px;
+      text-align: center;
+    }
+    .status {
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      text-align: center;
+      font-weight: 500;
+    }
+    .status.inactive {
+      background: #fee;
+      color: #c33;
+    }
+    .status.active {
+      background: #efe;
+      color: #3c3;
+    }
+    .share-link {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 10px;
+      margin: 20px 0;
+      word-break: break-all;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      border: 2px dashed #667eea;
+    }
+    button {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-bottom: 10px;
+    }
+    .btn-start {
+      background: #667eea;
+      color: white;
+    }
+    .btn-start:hover {
+      background: #5568d3;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+    .btn-stop {
+      background: #e74c3c;
+      color: white;
+    }
+    .btn-stop:hover {
+      background: #c0392b;
+    }
+    .btn-copy {
+      background: #2ecc71;
+      color: white;
+    }
+    .btn-copy:hover {
+      background: #27ae60;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .info {
+      margin-top: 20px;
+      padding: 15px;
+      background: #e8f4f8;
+      border-radius: 10px;
+      font-size: 14px;
+      color: #555;
+    }
+    .viewers-count {
+      text-align: center;
+      font-size: 18px;
+      margin: 15px 0;
+      color: #667eea;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🖥️ Screen Share</h1>
+    
+    <div id="status" class="status inactive">
+      Not sharing
+    </div>
+
+    <div class="viewers-count">
+      <span id="viewerCount">0</span> viewer(s) connected
+    </div>
+    
+    <button id="startBtn" class="btn-start">Start Sharing</button>
+    <button id="stopBtn" class="btn-stop" style="display: none;">Stop Sharing</button>
+    
+    <div id="linkContainer" style="display: none;">
+      <h3 style="margin-top: 20px; color: #555;">Share this link:</h3>
+      <div class="share-link" id="shareLink"></div>
+      <button id="copyBtn" class="btn-copy">📋 Copy Link</button>
+    </div>
+
+    <div class="info">
+      <strong>📌 How to use:</strong><br>
+      1. Click "Start Sharing"<br>
+      2. Copy the link and send it to viewers<br>
+      3. They can watch your screen in their browser
+    </div>
+  </div>
+
+  <script src="owner.js"></script>
+</body>
+</html>

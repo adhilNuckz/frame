@@ -1,0 +1,29 @@
+{
+    "name": "remote-screen-share",
+    "version": "1.0.0",
+    "description": "Simple LAN screen sharing app using Electron and WebRTC",
+    "main": "main.js",
+    "scripts": {
+        "start": "electron .",
+        "build": "electron-builder"
+    },
+    "keywords": ["screen-share", "webrtc", "electron"],
+    "author": "",
+    "license": "ISC",
+    "type": "commonjs",
+    "dependencies": {
+        "express": "^4.18.2",
+        "ws": "^8.18.3"
+    },
+    "devDependencies": {
+        "electron": "^39.2.7",
+        "electron-builder": "^26.0.12"
+    },
+    "build": {
+        "appId": "com.screenShare.app",
+        "win": {
+            "target": "nsis",
+            "icon": "assets/icon.png"
+        }
+    }
+}
